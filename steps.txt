@@ -1,0 +1,1374 @@
+Web Application (Personal Details Form)
+
+Create a New Project
+Click Create a new project.
+In the search box, type "ASP.NET Web Application (.NET Framework)"
+
+Choose Project Template
+In the next window, select Web Forms.
+
+In Solution Explorer, right-click your project → Add → Web Form
+
+Now, manually add controls using the Toolbox:
+
+🔹 Add a Label
+From Toolbox → Standard, drag a Label onto the form.
+In Properties, set:
+ID = Label1
+Text = Enter Your Details:
+🔹 Name Field
+Drag a Label → Set ID = lblname, Text = Enter Name:
+Drag a TextBox → Set ID = txtname
+Drag a RequiredFieldValidator next to it:
+ControlToValidate = txtname
+ErrorMessage = *Required
+ForeColor = Red
+🔹 Contact Number
+Label: ID = lblcontact, Text = Enter Contact no.:
+TextBox: ID = txtcontact
+Validator: link to txtcontact
+🔹 Location (ListBox)
+Label: ID = lbllocation, Text = Enter Location:
+From Toolbox, drag a ListBox → ID = lstlocation
+Click the ListBox, then in Properties, click the (Items) ellipsis
+
+Gender (RadioButtons)
+Label: ID = lblgender, Text = Select Gender:
+Drag two RadioButtons:
+First: ID = maleradiobutton, Text = Male
+Second: ID = femaleradiobutton, Text = Female
+
+Education (CheckBoxes)
+Label: ID = lbleducation, Text = Education Details
+Add three CheckBoxes:
+ID = chkssc, Text = SSC
+ID = chkhsc, Text = HSC
+ID = chkgraduate, Text = Graduate
+🔹 Submit Button
+Drag a Button:
+ID = Button1
+Text = Submit
+
+Pract1.aspx.cs
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Text;
+using System.Web;
+using System.Web.UI;
+using System.Web.UI.WebControls;
+namespace WebApplication4
+{
+public partial class Pract1 : System.Web.UI.Page
+{
+protected void Page_Load(object sender, EventArgs e)
+{
+}
+protected void Button1_Click(object sender, EventArgs e)
+{
+Response.Write("My name is " + txtname.Text + "</br>");
+Response.Write("My Contact no. is " + txtcontact.Text + "</br>");
+Response.Write("My Location is " + lstlocation.SelectedItem.Text + "</br>");
+if (maleradiobutton.Checked == true)
+{
+Response.Write("My Gender is " + maleradiobutton.Text + "</br>");
+}
+if (femaleradiobutton.Checked == true)
+{
+Response.Write("My Gender is " + femaleradiobutton.Text + "</br>");
+}
+StringBuilder sbUserchoices = new System.Text.StringBuilder();
+if (chkgraduate.Checked == true)
+{
+sbUserchoices.Append(chkgraduate.Text);
+}
+if (chkhsc.Checked == true)
+{
+sbUserchoices.Append(chkhsc.Text);
+}
+if (chkssc.Checked == true)
+{
+sbUserchoices.Append(chkssc.Text);
+}
+Response.Write("My Education details are " + sbUserchoices.ToString() +
+"</br>");
+}
+}
+}
+
+Pract1.aspx (source code)
+<%@ Page Language="C#" AutoEventWireup="true" CodeBehind="Pract1.aspx.cs"
+Inherits="WebApplication4.Pract1" %>
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head runat="server">
+    <title>Practical1</title>
+</head>
+<body>
+    <form id="form1" runat="server">
+        <div>
+            <!-- <%Response.Write("Hello"); %> -->
+            &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp
+            ;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+            <asp:Label ID="Label1" runat="server" Text="Enter Your Details:"></asp:Label>
+        </div>
+        <p>
+            <asp:Label ID="lblname" runat="server" Text="Enter Name:"></asp:Label>
+            &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp
+            ;&nbsp;&nbsp;&nbsp;
+            <asp:TextBox ID="txtname" runat="server"></asp:TextBox>
+            <asp:RequiredFieldValidator ID="RequiredFieldValidator1" runat="server"
+                                        ControlToValidate="txtname" ErrorMessage="*Required"
+                                        ForeColor="#CC3300"></asp:RequiredFieldValidator>
+        </p>
+        <p>
+            <asp:Label ID="lblcontact" runat="server" Text="Enter Contact
+no.:"></asp:Label>
+            &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+            <asp:TextBox ID="txtcontact" runat="server"></asp:TextBox>
+            <asp:RequiredFieldValidator ID="RequiredFieldValidator2" runat="server"
+                                        ControlToValidate="txtcontact" ErrorMessage="*Required"
+                                        ForeColor="Red"></asp:RequiredFieldValidator>
+        </p>
+        <p>
+            <asp:Label ID="lbllocation" runat="server" Text="Enter
+Location:"></asp:Label>
+            &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+            <asp:ListBox ID="lstlocation" runat="server" Width="122px">
+                <asp:ListItem>Thane</asp:ListItem>
+                <asp:ListItem>Mumbai</asp:ListItem>
+                <asp:ListItem>Dombivali</asp:ListItem>
+                <asp:ListItem>Kalyan</asp:ListItem>
+                <asp:ListItem>Andheri</asp:ListItem>
+                <asp:ListItem>Badlapur</asp:ListItem>
+                <asp:ListItem>Karjat</asp:ListItem>
+                <asp:ListItem>Dadar</asp:ListItem>
+            </asp:ListBox>
+        </p>
+        <p>
+            <asp:Label ID="lblgender" runat="server" Text="Select Gender:"></asp:Label>
+            &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+            <asp:RadioButton ID="maleradiobutton" runat="server" Text="Male" />
+            <asp:RadioButton ID="femaleradiobutton" runat="server" Text="Female" />
+        </p>
+        <p>
+            <asp:Label ID="lbleducation" runat="server" Text="Education
+Details"></asp:Label>
+            &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+            <asp:CheckBox ID="chkssc" runat="server" Text="SSC" />
+            &nbsp;
+            &nbsp;<asp:CheckBox ID="chkhsc" runat="server" Text="HSC" />
+            &nbsp;&nbsp;
+            <asp:CheckBox ID="chkgraduate" runat="server" Text="Graduate" />
+        </p>
+        <p>
+            &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp
+            ;&nbsp;&nbsp;&nbsp;
+            <asp:Button ID="Button1" runat="server" Text="Submit" OnClick="Button1_Click" />
+        </p>
+        <p>
+            &nbsp;
+        </p>
+        <p>
+            &nbsp;
+        </p>
+        <p>
+            &nbsp;
+        </p>
+        <p>
+            &nbsp;
+        </p>
+        <p>
+            &nbsp;
+        </p>
+        <p>
+            &nbsp;
+        </p>
+    </form>
+</body>
+</html>
+
+testing applications.
+Create the project in "Console App (.NET Framework)"
+
+Code:
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Text;
+using System.Web;
+using System.Web.UI;
+using System.Web.UI.WebControls;
+
+namespace Prac1_ASP
+{
+    public partial class WebForm1 : System.Web.UI.Page
+    {
+        protected void Page_Load(object sender, EventArgs e)
+        {
+
+        }
+
+        protected void bsubmit_Click(object sender, EventArgs e)
+        {
+            Response.Write("" + tname.Text);
+            Response.Write("" + tcontact.Text);
+            Response.Write("" + listlocation.SelectedItem.Text);
+            if(rbmale.Checked == true)
+            {
+                Response.Write("" + rbmale.Text);
+            }
+            if (rbfemale.Checked == true)
+            {
+                Response.Write("" + rbfemale.Text);
+            }
+            StringBuilder choice = new System.Text.StringBuilder();
+            if(cbssc.Checked == true)
+            {
+                Response.Write("" + cbssc.Text);
+            }
+            if (cbhsc.Checked == true)
+            {
+                Response.Write("" + cbhsc.Text);
+            }
+            if (cbgrad.Checked == true)
+            {
+                Response.Write("" + cbgrad.Text);
+            }
+            Response.Write("" + choice.ToString());
+        }
+    }
+}
+
+prac 3 Creating Applications with data
+(CRUD).
+File → New → Project
+Choose Windows Forms App (.NET Framework)
+Name: LocalDB
+Click Create
+Add a Local Database (.mdf)
+In Solution Explorer, right-click your project → Add → New Item
+Select Service-based Database
+Name: Database.mdf → Click Add
+Open Server Explorer (View → Server Explorer)
+Expand Data Connections → Database.mdf
+Right-click Tables → Add New Table
+Paste this SQL
+CREATE TABLE [dbo].[Customers]
+(
+    [Id] INT NOT NULL PRIMARY KEY,
+    [FullName] NVARCHAR(100) NULL,
+    [Email] VARCHAR(150) NULL,
+    [Address] NVARCHAR(500) NULL,
+    [Phone] VARCHAR(25) NULL,
+    [Gender] BIT NULL
+)
+Click Update → Update Database
+Add a DataSet and TableAdapter
+This enables drag-and-drop data binding.
+
+In Solution Explorer, right-click project → Add → New Item
+Choose DataSet
+Name: ModelDataSet.xsd → Add
+In the DataSet designer, open Server Explorer
+Drag the Customers table from Server Explorer → Database.mdf → Tables onto the ModelDataSet designer surface.
+
+Open Form1.cs in Design View
+Open Data Sources window:
+View → Other Windows → Data Sources
+Expand ModelDataSet → Customers
+Change the dropdown next to Customers from "DataGridView" to "Details" (to get textboxes, labels, navigator)
+Drag Customers from Data Sources onto the form
+
+Form1.cs add this 
+private void GenderCheckBox_CheckedChanged(object sender, EventArgs e)
+        {
+            if (genderCheckBox.CheckState == CheckState.Checked)
+                genderCheckBox.Text = "Male";
+            else if (genderCheckBox.CheckState == CheckState.Unchecked)
+                genderCheckBox.Text = "Female";
+            else
+                genderCheckBox.Text = "??";
+        }
+
+prac4 Creating application using cart.
+Create a New ASP.NET Web Forms Project
+Open Visual Studio 2019
+File → New → Project
+Search for: “ASP.NET Web Application (.NET Framework)”
+Select it → Next
+In templates, select Web Forms → Create
+
+Add Required Class Files
+You need 3 custom classes: Product, ProductRepository, and ShoppingCart.
+
+A. Add Product.cs
+Right-click project → Add → Class
+Name: Product.cs → Add
+Replace content with:
+namespace cart
+{
+    public class Product
+    {
+        public int ProductID { get; set; }
+        public string ProductName { get; set; }
+        public decimal Price { get; set; }
+    }
+}
+B. Add ProductRepository.cs
+Right-click project → Add → Class
+Name: ProductRepository.cs
+Code:
+using System.Collections.Generic;
+
+namespace cart
+{
+    public class ProductRepository
+    {
+        public static List<Product> GetAllProducts()
+        {
+            return new List<Product>
+            {
+                new Product { ProductID = 1, ProductName = "Product 1", Price = 10M },
+                new Product { ProductID = 2, ProductName = "Product 2", Price = 19M },
+                new Product { ProductID = 3, ProductName = "Product 3", Price = 5M }
+            };
+        }
+    }
+}
+C. Add ShoppingCart.cs
+Right-click → Add → Class
+Name: ShoppingCart.cs
+Code:
+using System.Collections.Generic;
+
+namespace cart
+{
+    public class ShoppingCart
+    {
+        public List<Product> ProductsInCart { get; set; }
+
+        public ShoppingCart()
+        {
+            ProductsInCart = new List<Product>();
+        }
+    }
+}
+
+Open Default.aspx in Design View
+If your file is named WebForm1.aspx, you can rename it to Default.aspx:
+Right-click → Rename → Type Default.aspx
+Click Yes when asked to rename the code-behind too.
+Double-click Default.aspx → make sure you're in Design tab (bottom-left: Design | Split | Source)
+
+Add a GridView for Products
+Open Toolbox (View → Toolbox or Ctrl+Alt+X)
+Drag a GridView from Data section onto the form
+Click the GridView smart tag (▶️ arrow on top-right of the GridView)
+Uncheck "Enable Paging", "Enable Sorting" (optional)
+Click "Edit Columns…"
+Remove all auto-generated columns
+Add these BoundFields:
+DataField = "ProductID", Header = "Product ID"
+DataField = "ProductName", Header = "Product Name"
+DataField = "Price", Header = "Price"
+Add a Button Field or TemplateField for “Add to Cart”:
+Click Add → TemplateField
+Set Header Text = "Action"
+Click "OK"
+Now click the GridView smart tag again → "Edit Templates"
+Under ItemTemplate, drag a Button from Toolbox
+Set its properties:
+ID = "AddToCartButton"
+Text = "Add to Cart"
+Close template editing
+In Properties Window (F4), set:
+ID = "ProductGridView"
+DataKeyNames = "ProductID" ← very important!
+
+Add a ListView for Shopping Cart
+follow the steps or copy the code
+
+<%@ Page Language="C#" AutoEventWireup="true" CodeBehind="Default.aspx.cs" Inherits="cart.Default" %>
+
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head runat="server">
+    <title>Shopping Cart</title>
+</head>
+<body>
+    <form id="form1" runat="server">
+        <div>
+            <asp:GridView ID="ProductGridView" runat="server" AutoGenerateColumns="False" DataKeyNames="ProductID">
+                <Columns>
+                    <asp:BoundField DataField="ProductID" HeaderText="Product ID" />
+                    <asp:BoundField DataField="ProductName" HeaderText="Product Name" />
+                    <asp:BoundField DataField="Price" HeaderText="Price" DataFormatString="{0:C}" />
+                    <asp:TemplateField HeaderText="Action">
+                        <ItemTemplate>
+                            <asp:Button ID="AddToCartButton" runat="server" Text="Add to Cart" OnClick="AddToCartButton_Click" />
+                        </ItemTemplate>
+                    </asp:TemplateField>
+                </Columns>
+            </asp:GridView>
+
+            <h2>Shopping Cart</h2>
+            <asp:ListView ID="CartListView" runat="server" DataKeyNames="ProductID">
+                <ItemTemplate>
+                    <p>
+                        <%# Eval("ProductName") %>, Price: <%# Eval("Price") %>
+                        <asp:Button ID="RemoveFromCartButton" runat="server" Text="Remove" OnClick="RemoveFromCartButton_Click" />
+                    </p>
+                </ItemTemplate>
+            </asp:ListView>
+
+            <asp:Label ID="LabelMessage" runat="server" Text="" ForeColor="Red"></asp:Label>
+        </div>
+    </form>
+</body>
+</html>
+
+steps for default.aspx
+From Toolbox → Data, drag a ListView onto the form (below the GridView)
+Set its properties (F4):
+ID = "CartListView"
+DataKeyNames = "ProductID" ← critical for removal to work
+Click the ListView smart tag (▶️) → Edit Templates → Item Template
+<%# Eval("ProductName") %>, Price: $<%# Eval("Price") %>
+Then drag a Button next to it:
+ID = "RemoveFromCartButton"
+Text = "Remove"
+Close template editing
+Add a Label for Messages
+From Toolbox → Common Controls, drag a Label
+Set:
+ID = "LabelMessage"
+Text = ""
+ForeColor = Red (optional)
+Add Literal Headers (Optional)
+Type “Shopping Cart” as plain text above the ListView (in Design View, just click and type)
+Or add an <h2> by switching to Source View briefly:
+<h2>Shopping Cart</h2>
+ Wire Up Events (Auto-Generated)
+Double-click the “Add to Cart” button → VS creates AddToCartButton_Click in code-behind
+Double-click the “Remove” button → VS creates RemoveFromCartButton_Click
+
+code for Default.aspx.cs:
+using System;
+using System.Linq;
+using System.Web.UI;
+using System.Web.UI.WebControls;
+
+namespace cart
+{
+    public partial class Default : Page
+    {
+        protected void Page_Load(object sender, EventArgs e)
+        {
+            if (!IsPostBack)
+            {
+                ProductGridView.DataSource = ProductRepository.GetAllProducts();
+                ProductGridView.DataBind();
+            }
+        }
+
+        private ShoppingCart Cart
+        {
+            get
+            {
+                if (Session["Cart"] == null)
+                {
+                    Session["Cart"] = new ShoppingCart();
+                }
+                return (ShoppingCart)Session["Cart"];
+            }
+        }
+
+        protected void AddToCartButton_Click(object sender, EventArgs e)
+        {
+            Button button = (Button)sender;
+            GridViewRow row = (GridViewRow)button.NamingContainer;
+            int productId = (int)ProductGridView.DataKeys[row.RowIndex].Value;
+
+            if (Cart.ProductsInCart.Any(p => p.ProductID == productId))
+            {
+                LabelMessage.Text = "This product is already in the cart.";
+            }
+            else
+            {
+                var product = ProductRepository.GetAllProducts().FirstOrDefault(p => p.ProductID == productId);
+                if (product != null)
+                {
+                    Cart.ProductsInCart.Add(product);
+                    RefreshCart();
+                }
+            }
+        }
+
+        protected void RemoveFromCartButton_Click(object sender, EventArgs e)
+        {
+            Button button = (Button)sender;
+            ListViewItem item = (ListViewItem)button.NamingContainer;
+            int productId = (int)CartListView.DataKeys[item.DataItemIndex].Value;
+
+            var product = Cart.ProductsInCart.FirstOrDefault(p => p.ProductID == productId);
+            if (product != null)
+            {
+                Cart.ProductsInCart.Remove(product);
+                RefreshCart();
+            }
+        }
+
+        private void RefreshCart()
+        {
+            CartListView.DataSource = Cart.ProductsInCart;
+            CartListView.DataBind();
+            LabelMessage.Text = "";
+        }
+    }
+}
+
+Prac5
+Implementing Security
+Create a New ASP.NET Web Application
+Open Visual Studio 2019.
+Click Create a new project.
+Select ASP.NET Web Application (.NET Framework) → Click Next.
+Name your project (e.g., SecureWebApp) → Click Create.
+In the template selection window:
+Choose MVC.
+Under Authentication, click Change Authentication.
+Select Individual User Accounts → Click OK.
+Click Create.
+
+Run and Register a User
+Press Ctrl + F5 to run the application.
+Click Register in the top-right corner.
+Fill in your email and password (must meet complexity requirements).
+Click Register.
+
+stop the code
+
+Create a Protected Dashboard Controller
+In Solution Explorer, right-click the Controllers folder → Add → Controller.
+Choose MVC 5 Controller – Empty → Click Add.
+Name it DashboardController.
+Replace the generated code with:
+using System.Web.Mvc;
+
+namespace ImplementingSecurity.Controllers
+{
+    [Authorize]
+    public class DashboardController : Controller
+    {
+        public ActionResult Index()
+        {
+            ViewBag.Message = "Welcome " + User.Identity.Name;
+            return View();
+        }
+    }
+}
+
+Create the Dashboard View
+Right-click inside the Index() method → Add View.
+Keep defaults (View name: Index, Template: Empty) → Click Add.
+Replace the content of Views/Dashboard/Index.cshtml with:
+@{
+    ViewBag.Title = "Dashboard";
+}
+
+<h2>@ViewBag.Message</h2>
+<p>This is a protected page.</p>
+
+Add Dashboard Link to Navigation Menu
+Open Views/Shared/_Layout.cshtml.
+Locate the <ul class="nav navbar-nav"> section (usually around line 25).
+Add the following list item inside the <ul>:
+<li>@Html.ActionLink("Dashboard", "Index", "Dashboard")</li>
+
+Modify Logout Redirect
+By default, logging out redirects to the Home page. We’ll change it to redirect to the Login page.
+
+Open Controllers/AccountController.cs.
+Locate the LogOff() action method (marked with [HttpPost] and [ValidateAntiForgeryToken]) (line 395).
+Replace the return statement:
+return RedirectToAction("Login", "Account");
+
+Scenario 1: Access Dashboard While Logged In
+Run the application.
+Log in with your registered account.
+Click Dashboard in the navigation bar.
+✅ You should see:
+Welcome your-email@example.com
+This is a protected page. 
+Scenario 2: Access Dashboard While Logged Out
+Log out (click Log off).
+Manually navigate to: https://localhost:<port>/Dashboard
+❌ You are automatically redirected to the Login page.
+✅ This confirms that the [Authorize] attribute is working correctly. 
+
+Practical no.6: Working with URL routing and dependency injections.
+Q1) How does the ConstructorInjection class demonstrate dependency injection, and what would
+be the impact of changing the implementation of the IText interface?
+"Create a new project" window:
+Search for or select "Console App (.NET Core)"
+Replace the Default Code
+In Solution Explorer, open the file Program.cs.
+Delete all existing code in Program.cs.
+Paste the following code 
+using System;
+
+namespace yournamespace
+{
+    public interface IText
+    {
+        void Print();
+    }
+
+    class Format : IText
+    {
+        public void Print()
+        {
+            Console.WriteLine("Hello World!");
+        }
+    }
+
+    public class ConstructorInjection
+    {
+        private IText _text;
+
+        public ConstructorInjection(IText text)
+        {
+            _text = text;
+        }
+
+        public void Print()
+        {
+            _text.Print();
+        }
+    }
+
+    class Program
+    {
+        static void Main(string[] args)
+        {
+            ConstructorInjection cs = new ConstructorInjection(new Format());
+            cs.Print();
+            Console.ReadKey();
+        }
+    }
+}
+
+2.Explain how dependency injection is demonstrated in the provided code, particularly in the
+simple class&#39;s notify method.
+Create a new project".
+Select "Console App (.NET Core)"
+Replace Default Code
+using System;
+
+public interface INotificationAction
+{
+    void ActOnNotification(string message);
+}
+
+class simple
+{
+    INotificationAction task = null;
+    
+    public void notify(INotificationAction at, string messages)
+    {
+        this.task = at;
+        task.ActOnNotification(messages);
+    }
+}
+
+class EventLogWriter : INotificationAction
+{
+    public void ActOnNotification(string message)
+    {
+        Console.WriteLine("Click on the bell icon to get notifications.");
+    }
+}
+
+class Program
+{
+    static void Main(string[] args)
+    {
+        EventLogWriter elw = new EventLogWriter();
+        simple at = new simple();
+        at.notify(elw, "to logg");
+        Console.ReadKey();
+    }
+}
+
+Q3) How does the client class utilize dependency injection through the run method, and what is the
+benefit of this approach?
+
+Create a New Project
+Console App (.NET Core)
+
+ Replace the Default Code
+In Solution Explorer, double-click Program.cs.
+Delete all existing code.
+using System;
+
+public interface Iset
+{
+    void print();
+}
+
+public class service : Iset
+{
+    public void print()
+    {
+        Console.WriteLine("print....");
+    }
+}
+
+public class client
+{
+    private Iset _Iset;
+    
+    public void run(Iset serv)
+    {
+        this._Iset = serv;
+        Console.WriteLine("start");
+        this._Iset.print();
+    }
+}
+
+class method
+{
+    public static void Main()
+    {
+        client cn = new client();
+        cn.run(new service());
+        Console.ReadKey();
+    }
+}
+
+Q 4. Create an ASP.NET Core MVC application that demonstrates custom URL Routing by creating
+your own URL pattern. The pattern should accept a student name in the URL and display the
+student&#39;s name as plain text in the browser.
+
+Open Visual Studio 2019
+Click Create a new project
+Search for and select:
+→ ASP.NET Core Web Application
+(Not ".NET Framework"!)
+Click Next
+Configure:
+Project name: WebApplication4 (to match your namespace)
+Location: Any folder
+Click Create
+In the template window:
+Target Framework: .NET Core 2.1 (important!)
+Template: Web Application (Model-View-Controller)
+
+Program.cs
+✅ Keep as-is — your provided Program.cs is correct for .NET Core 2.1.
+
+Startup.cs
+Replace the entire content of Startup.cs with your version:
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Threading.Tasks;
+using Microsoft.AspNetCore.Builder;
+using Microsoft.AspNetCore.Hosting;
+using Microsoft.AspNetCore.Http;
+using Microsoft.AspNetCore.HttpsPolicy;
+using Microsoft.AspNetCore.Mvc;
+using Microsoft.Extensions.Configuration;
+using Microsoft.Extensions.DependencyInjection;
+
+namespace WebApplication4
+{
+    public class Startup
+    {
+        public Startup(IConfiguration configuration)
+        {
+            Configuration = configuration;
+        }
+
+        public IConfiguration Configuration { get; }
+
+        public void ConfigureServices(IServiceCollection services)
+        {
+            services.Configure<CookiePolicyOptions>(options =>
+            {
+                options.CheckConsentNeeded = context => true;
+                options.MinimumSameSitePolicy = SameSiteMode.None;
+            });
+
+            services.AddMvc().SetCompatibilityVersion(CompatibilityVersion.Version_2_1);
+        }
+
+        public void Configure(IApplicationBuilder app, IHostingEnvironment env)
+        {
+            if (env.IsDevelopment())
+            {
+                app.UseDeveloperExceptionPage();
+            }
+            else
+            {
+                app.UseExceptionHandler("/Home/Error");
+                app.UseHsts();
+            }
+
+            app.UseHttpsRedirection();
+            app.UseStaticFiles();
+            app.UseCookiePolicy();
+
+            app.UseMvc(routes =>
+            {
+                routes.MapRoute(
+                    name: "MYAPI",
+                    template: "ThumblKR/ReturnName/{studentName}",
+                    defaults: new { Controller = "Student", action = "ReturnName" });
+            });
+        }
+    }
+}
+
+StudentController.cs
+In Solution Explorer, right-click Controllers → Add → Controller
+Choose MVC Controller - Empty → Add
+Name it: StudentController
+Replace its content with:
+using Microsoft.AspNetCore.Mvc;
+
+namespace WebApplication4.Controllers
+{
+    public class StudentController : Controller
+    {
+        public IActionResult Index()
+        {
+            return View();
+        }
+
+        public IActionResult ReturnName(string studentName)
+        {
+            return Content("Student name: " + studentName);
+        }
+    }
+}
+
+go on https://localhost:44376/ThumblKR/ReturnName/yourname
+
+Prac7 Creating application with caching
+
+Q. Creating a web application to Demonstrate application with caching
+Create a new project
+Search for: "ASP.NET Web Application (.NET Framework)"
+Select it → Click Next
+In template window:
+Select Empty
+✅ Check "Web Forms" under Add folders and core references
+❌ Uncheck MVC, Web API
+
+Add the Pages
+📄 1. Add movieticket.aspx
+Right-click project → Add → Web Form
+Name: movieticket.aspx
+Replace entire content with your provided HTML:
+<%@ Page Language="C#" AutoEventWireup="true" CodeBehind="movieticket.aspx.cs" Inherits="cachingpractical.movieticket" %>
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head runat="server">
+    <title></title>
+</head>
+<body>
+    <form id="form1" runat="server">
+        <div>
+            <asp:Label ID="lblmovie" runat="server" Height="50px" Text="Movie Ticket Booking" Width="250px"></asp:Label>
+        </div>
+        <br /><br /><br />
+        <asp:ListBox ID="ListBox1" runat="server" OnSelectedIndexChanged="ListBox1_SelectedIndexChanged">
+            <asp:ListItem>IMAX</asp:ListItem>
+            <asp:ListItem>PVR</asp:ListItem>
+            <asp:ListItem>MOVIEMAX</asp:ListItem>
+        </asp:ListBox>
+        &nbsp;&nbsp;&nbsp;&nbsp;
+        <br />
+        <asp:LinkButton ID="Linkbtnok" runat="server" OnClick="Linkbtnok_Click">OK!!!!!!!</asp:LinkButton>
+    </form>
+</body>
+</html>
+
+Open movieticket.aspx.cs → Replace with:using System;
+
+using System.Web.UI;
+
+
+
+namespace cachingpractical
+
+{
+
+    public partial class movieticket : Page
+
+    {
+
+        protected void Page_Load(object sender, EventArgs e) { }
+
+
+
+        protected void ListBox1_SelectedIndexChanged(object sender, EventArgs e) { }
+
+
+
+        protected void Linkbtnok_Click(object sender, EventArgs e)
+
+        {
+
+            Session["Theatre"] = ListBox1.Text;
+
+            Response.Redirect("Response_movie1.aspx");
+
+        }
+
+    }
+
+}
+
+Add Response_movie1.aspx
+Right-click project → Add → Web Form
+Name: Response_movie1.aspx
+Replace HTML with:
+<%@ Page Language="C#" AutoEventWireup="true" CodeBehind="Response_movie1.aspx.cs" Inherits="cachingpractical.Response_movie1" %>
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head runat="server">
+    <title></title>
+</head>
+<body>
+    <form id="form1" runat="server">
+        <div>
+            <asp:Table ID="Table1" runat="server"></asp:Table>
+        </div>
+    </form>
+</body>
+</html>
+Open Response_movie1.aspx.cs → Replace with improved version (see fix below):
+using System;
+using System.Web.UI;
+using System.Web.UI.WebControls;
+
+namespace cachingpractical
+{
+    public partial class Response_movie1 : Page
+    {
+        protected void Page_Load(object sender, EventArgs e)
+        {
+            string th = Session["Theatre"]?.ToString();
+
+            if (string.IsNullOrEmpty(th))
+            {
+                Response.Write("No theatre selected!");
+                return;
+            }
+
+            // Check if cached table exists
+            Table cachedTable = Cache[th] as Table;
+
+            if (cachedTable != null)
+            {
+                // Use cached table
+                Response.Write("<h3>Reading From Cache</h3>");
+                Table1.Controls.Clear();
+                foreach (TableRow row in cachedTable.Rows)
+                {
+                    Table1.Rows.Add(row);
+                }
+            }
+            else
+            {
+                // Build new table
+                BuildMovieTable();
+                // Cache it for 30 seconds
+                Cache.Insert(th, Table1, null, DateTime.Now.AddSeconds(30), TimeSpan.Zero);
+                Response.Write("<h3>Generated Fresh Table</h3>");
+            }
+        }
+
+        private void BuildMovieTable()
+        {
+            Table1.Rows.Clear();
+
+            TableRow r1 = new TableRow();
+            r1.Cells.Add(new TableCell { Text = "Show Timings" });
+            r1.Cells.Add(new TableCell { Text = "9:00 AM" });
+            r1.Cells.Add(new TableCell { Text = "12:00 PM" });
+            r1.Cells.Add(new TableCell { Text = "5:00 PM" });
+
+            TableRow r2 = new TableRow();
+            r2.Cells.Add(new TableCell { Text = "Movie Name" });
+            r2.Cells.Add(new TableCell { Text = "ABC" });
+            r2.Cells.Add(new TableCell { Text = "PQR" });
+            r2.Cells.Add(new TableCell { Text = "XYZ" });
+
+            Table1.Rows.Add(r1);
+            Table1.Rows.Add(r2);
+        }
+    }
+}
+Set Startup Page
+Right-click movieticket.aspx → Set As Start Page
+Press Ctrl + F5 to run
+
+Practical 8: Creating RESTful Services in ASP.NET Web API
+Click Create a new project.
+Search for and select:
+→ ASP.NET Web Application (.NET Framework)
+(Icon: 🌐 with ".NET Framework" label)
+Click Next.
+In the template window:
+Select Web API
+
+Right-click Models → Add → Class
+Name it: Product.cs
+Replace the content with:
+namespace ProductApiDemo.Models
+{
+    public class Product
+    {
+        public int ProductId { get; set; }
+        public string Name { get; set; }
+        public decimal Price { get; set; }
+        public int Quantity { get; set; }
+    }
+}
+
+Right-click Controllers → Add → Controller
+Choose: Web API 2 Controller - Empty → Click Add
+Name it: ProductsController
+Replace the entire content with:
+using ProductApiDemo.Models;
+using System.Collections.Generic;
+using System.Linq;
+using System.Web.Http;
+
+namespace ProductApiDemo.Controllers
+{
+    public class ProductsController : ApiController
+    {
+        // In-memory data store (for demo only)
+        static List<Product> products = new List<Product>()
+        {
+            new Product { ProductId = 1, Name = "Laptop", Price = 50000, Quantity = 5 },
+            new Product { ProductId = 2, Name = "Mouse", Price = 500, Quantity = 10 }
+        };
+
+        // GET: api/Products
+        public IEnumerable<Product> Get()
+        {
+            return products;
+        }
+
+        // GET: api/Products/5
+        public Product Get(int id)
+        {
+            return products.FirstOrDefault(p => p.ProductId == id);
+        }
+
+        // POST: api/Products
+        public void Post(Product product)
+        {
+            product.ProductId = products.Count > 0 ? products.Max(p => p.ProductId) + 1 : 1;
+            products.Add(product);
+        }
+
+        // PUT: api/Products/5
+        public void Put(int id, Product product)
+        {
+            var existing = products.FirstOrDefault(p => p.ProductId == id);
+            if (existing != null)
+            {
+                existing.Name = product.Name;
+                existing.Price = product.Price;
+                existing.Quantity = product.Quantity;
+            }
+        }
+
+        // DELETE: api/Products/5
+        public void Delete(int id)
+        {
+            var product = products.FirstOrDefault(p => p.ProductId == id);
+            if (product != null)
+                products.Remove(product);
+        }
+    }
+}
+Press Ctrl + F5 to run
+
+Pract no 9: Controller and Views
+Q.1 How to Create an application and View by VS2019
+Create a new project.
+Search for and select:
+→ ASP.NET Web Application (.NET Framework)
+In the template window:
+Select MVC
+Authentication: No Authentication
+❌ Uncheck "Configure for HTTPS" (optional, but simpler for local testing)
+Click Create
+Add the StuffController
+In Solution Explorer, right-click the Controllers folder.
+Select Add → Controller.
+Choose: MVC 5 Controller – Empty → Click Add.
+Name it: StuffController → Click Add.
+Replace the generated code with your version:
+using System.Web.Mvc;
+
+namespace ControllerViewExample.Controllers
+{
+    public class StuffController : Controller
+    {
+        // GET: Stuff
+        public ActionResult Index()
+        {
+            return View();
+        }
+
+        public ActionResult Nav()
+        {
+            return View();
+        }
+    }
+}
+Update HomeController.cs (Optional)
+Your HomeController matches the default, but to be exact:
+
+Open Controllers/HomeController.cs
+Replace with:
+using System.Web.Mvc;
+
+namespace ControllerViewExample.Controllers
+{
+    public class HomeController : Controller
+    {
+        public ActionResult Index()
+        {
+            return View();
+        }
+
+        public ActionResult Links()
+        {
+            return View();
+        }
+    }
+}
+Add the Views
+📁 A. Add Home/Links.cshtml
+Right-click the Index() method in HomeController.cs → Add View.
+But since we need two views (Index and Links), do this manually:
+In Solution Explorer, expand Views → Home
+Right-click Home folder → Add → View
+Name: Links
+Keep defaults (use layout, etc.) → Click Add
+Replace content with:
+@{
+    //ViewBag.Title = "Links";
+}
+
+<h2>Home - Links</h2>
+
+Update Home/Index.cshtml
+Open Views/Home/Index.cshtml
+Replace entire content with:
+@{
+    //ViewBag.Title = "Index";
+}
+
+<h2>Home - Index</h2>
+
+<ul>
+    <li><a href="/Home/Index">Home - Index</a></li>
+    <li><a href="/Home/Links">Home - Links</a></li>
+    <li><a href="/Stuff/Index">Stuff - Index</a></li>
+    <li><a href="/Stuff/Nav">Stuff - Nav</a></li>
+</ul>
+
+ Add Stuff Views
+In Solution Explorer, right-click Views → Add → New Folder → Name: Stuff
+Right-click the new Stuff folder → Add → View
+Name: Index → Click Add
+Replace content with:
+@{
+    //ViewBag.Title = "Index";
+}
+
+<h2>Stuff - Index</h2>
+Again, right-click Stuff folder → Add → View
+Name: Nav → Click Add
+You can leave it empty or add
+<h2>Stuff - Nav</h2>
+
+Press Ctrl + F5 to run
+
+Practical 10: Creating Applications using Razor Views and Helpers
+Create a new project
+Search for and select:
+→ ASP.NET Web Application (.NET Framework)
+(Not .NET Core!)
+Click Next
+In template window:
+Select MVC
+Authentication: No Authentication
+Create the Student Model
+In Solution Explorer, right-click the Models folder
+(If no Models folder → right-click project → Add → New Folder → name it Models)
+Right-click Models → Add → Class
+Name it: Student.cs
+Replace content with:
+namespace StudentRazorApp.Models
+{
+    public class Student
+    {
+        public int Id { get; set; }
+        public string Name { get; set; }
+        public string Course { get; set; }
+        public string Email { get; set; }
+    }
+}
+Create the StudentController
+In Solution Explorer, right-click Controllers folder
+Select Add → Controller
+Choose: MVC 5 Controller – Empty → Click Add
+Name it: StudentController → Click Add
+Replace the entire content with:
+using StudentRazorApp.Models;
+using System.Collections.Generic;
+using System.Linq;
+using System.Web.Mvc;
+
+namespace StudentRazorApp.Controllers
+{
+    public class StudentController : Controller
+    {
+        // In-memory list (resets when app stops)
+        static List<Student> students = new List<Student>();
+
+        // GET: Student
+        public ActionResult Index()
+        {
+            return View(students);
+        }
+
+        // GET: Student/Create
+        public ActionResult Create()
+        {
+            return View();
+        }
+
+        // POST: Student/Create
+        [HttpPost]
+        public ActionResult Create(Student s)
+        {
+            if (ModelState.IsValid)
+            {
+                s.Id = students.Count > 0 ? students.Max(st => st.Id) + 1 : 1;
+                students.Add(s);
+                return RedirectToAction("Index");
+            }
+            return View(s); // Return form with errors if validation fails
+        }
+    }
+}
+
+Create.cshtml (Using HTML Helpers)
+Right-click inside the Create() method (GET version) → Add View
+In the dialog:
+View name: Create
+✅ Create a strongly-typed view
+Model class: Student (StudentRazorApp.Models)
+Scaffold template: Empty
+✅ Use a layout page (default _Layout.cshtml)
+Click Add
+Replace the generated code with:
+@model StudentRazorApp.Models.Student
+
+@{
+    ViewBag.Title = "Add Student";
+}
+
+<h2>Add Student</h2>
+
+@using (Html.BeginForm())
+{
+    @Html.AntiForgeryToken()
+
+    <div>
+        @Html.LabelFor(m => m.Name)
+        @Html.TextBoxFor(m => m.Name, new { @class = "form-control" })
+        @Html.ValidationMessageFor(m => m.Name, "", new { @class = "text-danger" })
+    </div>
+
+    <div>
+        @Html.LabelFor(m => m.Course)
+        @Html.TextBoxFor(m => m.Course, new { @class = "form-control" })
+        @Html.ValidationMessageFor(m => m.Course, "", new { @class = "text-danger" })
+    </div>
+
+    <div>
+        @Html.LabelFor(m => m.Email)
+        @Html.TextBoxFor(m => m.Email, new { @class = "form-control", type = "email" })
+        @Html.ValidationMessageFor(m => m.Email, "", new { @class = "text-danger" })
+    </div>
+
+    <br />
+    <input type="submit" value="Save" class="btn btn-primary" />
+}
+
+Index.cshtml (Display List of Students)
+Right-click inside the Index() method → Add View
+Configure:
+View name: Index
+✅ Strongly-typed view
+Model class: IEnumerable<StudentRazorApp.Models.Student>
+Scaffold template: Empty
+✅ Use layout
+Click Add
+Replace content with:
+@model IEnumerable<StudentRazorApp.Models.Student>
+
+@{
+    ViewBag.Title = "Student List";
+}
+
+<h2>Student List</h2>
+
+<table class="table table-bordered">
+    <thead>
+        <tr>
+            <th>Name</th>
+            <th>Course</th>
+            <th>Email</th>
+        </tr>
+    </thead>
+    <tbody>
+        @if (Model.Any())
+        {
+            foreach (var s in Model)
+            {
+                <tr>
+                    <td>@s.Name</td>
+                    <td>@s.Course</td>
+                    <td>@s.Email</td>
+                </tr>
+            }
+        }
+        else
+        {
+            <tr>
+                <td colspan="3">No students added yet.</td>
+            </tr>
+        }
+    </tbody>
+</table>
+
+<p>
+    @Html.ActionLink("Add Student", "Create", null, new { @class = "btn btn-success" })
+</p>
+
+Press Ctrl + F5 to run
